@@ -1439,6 +1439,25 @@ function is_user_admin() {
 }
 
 /**
+ * Determines whether the current request is for the hosting administration screen.
+ *
+ * @since 6.8.0
+ *
+ * @global WP_Screen $current_screen WordPress current screen object.
+ *
+ * @return bool True if inside WordPress hosting administration pages.
+ */
+function is_hosting_admin() {
+	if ( isset( $GLOBALS['current_screen'] ) ) {
+		return $GLOBALS['current_screen']->in_admin( 'hosting' );
+	} elseif ( defined( 'WP_HOSTING_ADMIN' ) ) {
+		return WP_HOSTING_ADMIN;
+	}
+
+	return false;
+}
+
+/**
  * Determines whether Multisite is enabled.
  *
  * @since 3.0.0

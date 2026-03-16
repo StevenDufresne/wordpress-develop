@@ -249,6 +249,9 @@ final class WP_Screen {
 			} elseif ( str_ends_with( $id, '-user' ) ) {
 				$id       = substr( $id, 0, -5 );
 				$in_admin = 'user';
+			} elseif ( str_ends_with( $id, '-hosting' ) ) {
+				$id       = substr( $id, 0, -8 );
+				$in_admin = 'hosting';
 			}
 
 			$id = sanitize_key( $id );
@@ -271,6 +274,8 @@ final class WP_Screen {
 				$in_admin = 'network';
 			} elseif ( defined( 'WP_USER_ADMIN' ) && WP_USER_ADMIN ) {
 				$in_admin = 'user';
+			} elseif ( defined( 'WP_HOSTING_ADMIN' ) && WP_HOSTING_ADMIN ) {
+				$in_admin = 'hosting';
 			} else {
 				$in_admin = 'site';
 			}
@@ -373,6 +378,9 @@ final class WP_Screen {
 		} elseif ( 'user' === $in_admin ) {
 			$id   .= '-user';
 			$base .= '-user';
+		} elseif ( 'hosting' === $in_admin ) {
+			$id   .= '-hosting';
+			$base .= '-hosting';
 		}
 
 		if ( isset( self::$_registry[ $id ] ) ) {
