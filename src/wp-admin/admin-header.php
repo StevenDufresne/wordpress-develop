@@ -265,7 +265,25 @@ if ( current_user_can( 'customize' ) ) {
 ?>
 
 <div id="wpwrap">
-<?php require ABSPATH . 'wp-admin/menu-header.php'; ?>
+<?php
+/**
+ * Filters the admin sidebar output.
+ *
+ * Returning a non-null value will replace the default admin menu sidebar
+ * with the filtered content. This allows plugins to provide a completely
+ * custom sidebar for their admin context (e.g. hosting admin).
+ *
+ * @since 6.8.0
+ *
+ * @param string|null $sidebar_output The sidebar HTML, or null to use the default menu.
+ */
+$custom_sidebar = apply_filters( 'admin_sidebar_output', null );
+if ( null !== $custom_sidebar ) {
+	echo $custom_sidebar;
+} else {
+	require ABSPATH . 'wp-admin/menu-header.php';
+}
+?>
 <div id="wpcontent">
 
 <?php
@@ -304,6 +322,13 @@ if ( is_network_admin() ) {
 	 * @since 3.1.0
 	 */
 	do_action( 'user_admin_notices' );
+} elseif ( is_hosting_admin() ) {
+	/**
+	 * Prints hosting admin screen notices.
+	 *
+	 * @since 6.8.0
+	 */
+	do_action( 'hosting_admin_notices' );
 } else {
 	/**
 	 * Prints admin screen notices.

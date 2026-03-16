@@ -3886,6 +3886,37 @@ function user_admin_url( $path = '', $scheme = 'admin' ) {
 }
 
 /**
+ * Retrieves the URL to the hosting admin area.
+ *
+ * @since 6.8.0
+ *
+ * @param string $path   Optional. Path relative to the hosting admin URL. Default empty.
+ * @param string $scheme Optional. The scheme to use. Default is 'admin', which obeys force_ssl_admin()
+ *                       and is_ssl(). 'http' or 'https' can be passed to force those schemes.
+ * @return string Hosting admin URL link with optional path appended.
+ */
+function hosting_admin_url( $path = '', $scheme = 'admin' ) {
+	$url = site_url( 'wp-admin/hosting/', $scheme );
+
+	if ( $path && is_string( $path ) ) {
+		$url .= ltrim( $path, '/' );
+	}
+
+	/**
+	 * Filters the hosting admin URL.
+	 *
+	 * @since 6.8.0
+	 *
+	 * @param string      $url    The complete hosting admin URL including scheme and path.
+	 * @param string      $path   Path relative to the hosting admin URL. Blank string if
+	 *                            no path is specified.
+	 * @param string|null $scheme The scheme to use. Accepts 'http', 'https',
+	 *                            'admin', or null. Default is 'admin', which obeys force_ssl_admin() and is_ssl().
+	 */
+	return apply_filters( 'hosting_admin_url', $url, $path, $scheme );
+}
+
+/**
  * Retrieves the URL to the admin area for either the current site or the network depending on context.
  *
  * @since 3.1.0
@@ -3900,6 +3931,8 @@ function self_admin_url( $path = '', $scheme = 'admin' ) {
 		$url = network_admin_url( $path, $scheme );
 	} elseif ( is_user_admin() ) {
 		$url = user_admin_url( $path, $scheme );
+	} elseif ( is_hosting_admin() ) {
+		$url = hosting_admin_url( $path, $scheme );
 	} else {
 		$url = admin_url( $path, $scheme );
 	}

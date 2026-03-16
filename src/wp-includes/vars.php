@@ -31,6 +31,8 @@ if ( is_admin() ) {
 		preg_match( '#/wp-admin/network/?(.*?)$#i', $_SERVER['PHP_SELF'], $self_matches );
 	} elseif ( is_user_admin() ) {
 		preg_match( '#/wp-admin/user/?(.*?)$#i', $_SERVER['PHP_SELF'], $self_matches );
+	} elseif ( is_hosting_admin() ) {
+		preg_match( '#/wp-admin/hosting/?(.*?)$#i', $_SERVER['PHP_SELF'], $self_matches );
 	} else {
 		preg_match( '#/wp-admin/?(.*?)$#i', $_SERVER['PHP_SELF'], $self_matches );
 	}

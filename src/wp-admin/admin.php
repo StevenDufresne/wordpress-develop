@@ -23,7 +23,11 @@ if ( ! defined( 'WP_USER_ADMIN' ) ) {
 	define( 'WP_USER_ADMIN', false );
 }
 
-if ( ! WP_NETWORK_ADMIN && ! WP_USER_ADMIN ) {
+if ( ! defined( 'WP_HOSTING_ADMIN' ) ) {
+	define( 'WP_HOSTING_ADMIN', false );
+}
+
+if ( ! WP_NETWORK_ADMIN && ! WP_USER_ADMIN && ! WP_HOSTING_ADMIN ) {
 	define( 'WP_BLOG_ADMIN', true );
 }
 
@@ -159,6 +163,19 @@ if ( WP_NETWORK_ADMIN ) {
 	require ABSPATH . 'wp-admin/network/menu.php';
 } elseif ( WP_USER_ADMIN ) {
 	require ABSPATH . 'wp-admin/user/menu.php';
+} elseif ( WP_HOSTING_ADMIN ) {
+	/**
+	 * The hosting admin does not ship a core menu file.
+	 * Plugins provide menu items via the 'hosting_admin_menu' hook.
+	 * Initialize the dashboard menu item as a baseline, then load
+	 * the menu processing file which fires the hooks.
+	 */
+	$menu    = array();
+	$submenu = array();
+
+	$menu[2] = array( __( 'Dashboard' ), 'manage_hosting', 'index.php', '', 'menu-top menu-top-first menu-icon-dashboard', 'menu-dashboard', 'dashicons-dashboard' );
+
+	require ABSPATH . 'wp-admin/includes/menu.php';
 } else {
 	require ABSPATH . 'wp-admin/menu.php';
 }

@@ -28,6 +28,17 @@ if ( is_network_admin() ) {
 	 * @access private
 	 */
 	do_action( '_user_admin_menu' );
+} elseif ( is_hosting_admin() ) {
+
+	/**
+	 * Fires before the administration menu loads in the Hosting Admin.
+	 *
+	 * The hook fires before menus and sub-menus are removed based on user privileges.
+	 *
+	 * @since 6.8.0
+	 * @access private
+	 */
+	do_action( '_hosting_admin_menu' );
 } else {
 
 	/**
@@ -156,6 +167,16 @@ if ( is_network_admin() ) {
 	 * @param string $context Empty context.
 	 */
 	do_action( 'user_admin_menu', '' );
+} elseif ( is_hosting_admin() ) {
+
+	/**
+	 * Fires before the administration menu loads in the Hosting Admin.
+	 *
+	 * @since 6.8.0
+	 *
+	 * @param string $context Empty context.
+	 */
+	do_action( 'hosting_admin_menu', '' );
 } else {
 
 	/**

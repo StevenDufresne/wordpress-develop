@@ -155,6 +155,18 @@ function wp_admin_bar_wp_menu( $wp_admin_bar ) {
 
 	$wp_admin_bar->add_node( $wp_logo_menu_args );
 
+	/**
+	 * Fires after the WordPress logo menu node is added to the admin bar,
+	 * before the "About WordPress" and "Get Involved" links.
+	 *
+	 * Allows plugins to add items at the top of the WordPress logo dropdown.
+	 *
+	 * @since 6.8.0
+	 *
+	 * @param WP_Admin_Bar $wp_admin_bar The WP_Admin_Bar instance, passed by reference.
+	 */
+	do_action( 'wp_before_admin_bar_wp_logo_items', $wp_admin_bar );
+
 	if ( $about_url ) {
 		// Add "About WordPress" link.
 		$wp_admin_bar->add_node(
